@@ -1,59 +1,78 @@
 # Project 010/100 — Automated Testing Toolkit
 
-Verification date: **2026-12-02**. **Local application quality: PASS.** Publication and ecosystem synchronization require the release coordinator's verified commit/workflow evidence before the curriculum record is marked **Implemented**. Personal learning remains pending; do not mark **Completed**.
+**Result: PASS. Curriculum status: Implemented. Personal learning: pending.**
 
-## Implemented behavior
+This report records verified application publication and the consolidated 006–010 portfolio/index integration. It does not claim personal mastery or completion. Verification timestamps are recorded in UTC; the live check occurred at 2026-12-02T05:23:42.445Z.
 
-Built an installable Python 3.12 CLI with `testkit` and `python -m testkit` entry points. It discovers an explicit user-owned unittest suite, requires `--trust-tests`, executes it in a bounded subprocess and reports identifiers, durations, method outcomes, subtests, fixture outcomes and transparent unexecuted/unfinished counts.
+## Repository and verified release
 
-The report distinguishes passed, failed, errors, skipped, expected failures and unexpected successes. Import failures, setup/teardown/cleanup errors, class/module fixture errors, no discovery, timeout, abrupt exit and oversized reports are handled as explicit evidence rather than fabricated passes. Text and JSON share the same records; JSON stdout remains valid when tests print or write directly to file descriptors.
+- Public repository: [010-automated-testing-toolkit](https://github.com/davidkairu1999/010-automated-testing-toolkit). Owner: `davidkairu1999`; default branch: `main`.
+- Application release SHA: `a4be9f5e2235178e64aa9bb503d29d545f1e0f42`.
+- Matching successful application CI: [run 46816248923](https://github.com/davidkairu1999/010-automated-testing-toolkit/actions/runs/46816248923).
+- Published file hashes matched the local release tree; the release working tree was clean and synchronized.
 
-## Architecture and safety
+This report is an evidence-only follow-up to that verified application release. The consolidated batch handoff records the final report commit and its own matching CI after publication; the application evidence above remains tied to its exact tested revision.
 
-The design uses `unittest.TestLoader` and a custom `TestResult`; it does not implement another assertion or fixture framework. The parent invokes `sys.executable` with structured arguments, no shell, isolated Python startup and bytecode writes disabled.
+## Implemented features
 
-Three pipes separate stdout, stderr and structured events. The parent continuously drains them while retaining at most 16 KiB per output stream and 2 MiB of structured events. It does not spool unbounded output files. A configurable 0.1–300 second worker timeout, process-group termination and bounded cleanup prevent ordinary hangs from blocking the command indefinitely.
+`testkit` and `python -m testkit` discover explicitly trusted user-owned unittest suites with safe patterns and a required --trust-tests acknowledgment. Reports distinguish passes, failures, errors, skips, expected failures, unexpected successes, subtests, fixture outcomes, durations, and unexecuted/unfinished tests. Empty discovery and worker failures are non-success.
 
-The selected directory is explicit, user-owned and checked for unsafe entries and bounded size/depth. Patterns are conservative filename globs. The program does not download or install tests, modify their source, instrument their coverage or upload results. Diagnostic text is bounded and terminal-sanitized; it is not a secret detector.
+## Architecture and safety decisions
 
-A subprocess is not a security sandbox. Trusted tests execute with user privileges and may perform their own file/network/process side effects. Detached descendants, malicious resource allocation and hostile filesystem races are outside this educational MVP. macOS and Linux are the supported execution platforms.
+A parent CLI validates an explicit trusted test directory and safe filename pattern, then starts an isolated Python worker using structured arguments. TestLoader discovery and a custom TestResult emit bounded structured events through a dedicated report channel while the parent separately drains bounded stdout/stderr diagnostics and enforces a timeout.
+
+- Require --trust-tests and explicit local selection; never download tests, install dependencies or use shell=True.
+- Build on standard-library unittest rather than inventing a new assertion framework.
+- Treat empty discovery and infrastructure failures as non-success; reserve fail-fast behavior for independent practice.
 
 ## Observed verification
 
-* **52 automated tests passed**, all using synthetic local unittest suites and focused protocol/input fixtures.
-* Statement coverage: **372/433 = 85.91%**.
-* Branch coverage: **126/160 = 78.75%**.
-* Combined measured coverage: **498/593 = 83.98%**.
-* Ruff lint and formatting passed.
-* Dependency consistency passed; audit found **0 known vulnerabilities across 39 pinned development dependencies**.
-* Source distribution and wheel builds passed.
-* Clean installed-wheel verification passed from outside the source checkout, including wheel-only imports, no runtime dependencies and both entry points.
-* `docs/demo.txt` records actual installed-command output against generated synthetic suites. No remote or unknown test suites were downloaded or executed.
+| Check | Actual result |
+|---|---|
+| Python / packaging | Python 3.12; src package; console and module entry points |
+| Automated tests | 52 passed |
+| Statement coverage | 372/433 = 85.91% |
+| Branch coverage | 126/160 = 78.75% |
+| Combined coverage | 83.98% |
+| Ruff lint and formatting | Passed |
+| Dependency consistency | Passed |
+| Pinned dependency vulnerability audit | Zero known findings at execution time |
+| Source distribution and wheel builds | Passed |
+| Clean installed wheel outside source checkout | Passed, including both entry points |
+| Synthetic end-to-end demonstration | Passed; intentional negative outcomes were checked |
 
-Subprocess paths are exercised without claiming that their execution is included in the in-process coverage totals. Expected failures in the demonstration are intentional synthetic test outcomes; the toolkit's own quality suite passes.
+Coverage measures in-process toolkit execution; actual worker subprocess paths are exercised separately without instrumenting the selected suites. Peer review found that interruption could be mislabeled as a pass; the worker now preserves unfinished status and a real subprocess regression test covers it. Intentional failing demo tests do not indicate a toolkit quality-suite failure.
 
-## Release and ecosystem evidence
+Actual installed-wheel synthetic unittest demonstration showing structured results and separate bounded diagnostics; only explicitly trusted fixture suites are executed.
 
-Intended authorized repository: https://github.com/davidkairu1999/010-automated-testing-toolkit
+The [actual terminal transcript](demo.txt) and [rendered demonstration](demo.png) use only synthetic fixtures. No personal credentials, private downloads or unknown external test suites were used. The dependency audit is a time-specific advisory check, not a guarantee of future vulnerability absence.
 
-The actual public repository, final SHA, matching successful CI run, portfolio deployment and index synchronization are pending the release coordinator's verification. This intended link is not substituted for verified publication evidence.
+## Shared publication evidence
 
-All implementation writes occurred inside the authorized independent Project 010 repository. No commits, remotes, pushes, shared portfolio/index edits or identity/authentication changes were made by this implementation subtask. Earlier projects were not modified.
+- Portfolio commit: `195cc2d3bdaebe972f72e868933df8a25dd3e2d9`.
+- Matching successful validation/deployment: [run 46816537109](https://github.com/davidkairu1999/davidkairu1999.github.io/actions/runs/46816537109).
+- Local portfolio checks: npm ci, lint, TypeScript, 73 unit/component tests, production build and 20 browser/accessibility tests passed.
+- [Live portfolio](https://davidkairu1999.github.io/#project100): this record rendered Implemented with its verified source link and matching demonstration-image hash. All five new records passed; no browser errors or external browser requests were observed.
+- Master index commit: `e8eb56ba9d22a6866e10edc38d0f10492d5e7558`. [Published index](https://github.com/davidkairu1999/project100-index): remote README bytes matched the local file.
+- Curriculum totals: **10 Implemented / 100; 0 Completed / 100**. Project 000 is excluded.
+- All original IDs, titles, levels and ordering were preserved, along with prior progress records and learning flags. Projects 001–005, the home/profile repositories, global Git/authentication configuration and unrelated projects were not modified by this batch.
 
-## Learning artifacts and reserved change
+## Learning artifacts and independent practice
 
-Architecture: `docs/architecture.md`. Learning guide: `docs/learning-guide.md`. Verification: `docs/verification.md`. Synthetic terminal output: `docs/demo.txt`.
+Read [architecture.md](architecture.md), [learning-guide.md](learning-guide.md), [verification.md](verification.md) and [demo.txt](demo.txt). The learning guide includes source-reading order, explanations, prediction/debugging exercises and interview questions.
 
-The reserved challenge is **`--failfast`**: stop after the first qualifying failure while keeping executed, unfinished and unexecuted counts accurate. It is not implemented. Documentation review, personal walkthrough and an independently implemented change remain pending.
+Reserved independent change: **`--failfast`: stop at the first qualifying failure while retaining accurate executed and unexecuted counts.** This feature is deliberately not implemented.
+
+Documentation review, personal code walkthrough and independently implemented change remain **pending**. All corresponding portfolio completion flags remain false.
 
 ## Draft résumé evidence
 
-Built an installable Python unittest orchestration CLI with bounded subprocess execution, separate structured-report pipes, transparent fixture/subtest counting and truncated sanitized diagnostics; verified 52 synthetic tests, dependency auditing and clean installed-wheel execution.
+Built a Python unittest orchestration CLI with bounded subprocess execution, separate structured-report pipes and transparent fixture/subtest counting; verified 52 synthetic tests and clean installed-wheel execution.
 
-Review this draft against personal understanding before using it. It describes implemented evidence, not personal mastery or production service experience.
+Review this draft against personal understanding before using it. It describes implemented evidence, not independent mastery or production service experience.
 
-## Limitations and remaining work
+## Limitations and blockers
 
-Discovery imports trusted code and can have side effects. Import-failure placeholders cannot reveal the real method count of an unimportable module. Report timestamps/durations vary between runs, and process startup/cleanup add timeout overhead. Diagnostics may contain sensitive assertion values despite terminal sanitization. Tests must clean up their child processes; the worker is not a sandbox or a strict OS resource limit.
+Supported on macOS and Linux. A subprocess is not a security sandbox: trusted tests retain user privileges and may perform their own side effects. Detached descendants and malicious resource allocation are not contained. Sanitized diagnostics may still include sensitive assertion values. Import failures cannot reveal methods inside an unimportable module.
 
-No local application blocker remains. Publication, matching CI and shared integration require final coordinator verification. Personal learning remains pending.
+No implementation, publication or shared-integration blocker remains. Personal learning and the reserved challenge remain pending. Project 011 was not started.
